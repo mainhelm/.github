@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar una vulnerabilidad de seguridad
+    url: https://github.com/mainhelm/.github/blob/main/SECURITY.md
+    about: No abras un issue público. Sigue nuestra política de seguridad.
+  - name: Dudas sobre el uso de Mainhelm
+    url: mailto:soporte@mainhelm.app
+    about: Escríbenos y te ayudamos.

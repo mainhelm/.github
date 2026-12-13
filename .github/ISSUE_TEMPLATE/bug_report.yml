@@ -1,0 +1,57 @@
+name: Reportar un error
+description: Algo no funciona como debería.
+title: "[Error]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por tomarte el tiempo de reportar un error.
+        **Si se trata de una vulnerabilidad de seguridad, no uses este formulario:** consulta la [política de seguridad](https://github.com/mainhelm/.github/blob/main/SECURITY.md).
+  - type: textarea
+    id: descripcion
+    attributes:
+      label: Descripción
+      description: ¿Qué pasó?
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Pasos para reproducirlo
+      placeholder: |
+        1. Ir a...
+        2. Hacer clic en...
+        3. Ver el error...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Comportamiento esperado
+      description: ¿Qué esperabas que pasara?
+    validations:
+      required: true
+  - type: dropdown
+    id: componente
+    attributes:
+      label: Componente
+      options:
+        - App móvil
+        - API / backend
+        - Sitio web
+        - Documentación
+        - Otro
+    validations:
+      required: true
+  - type: input
+    id: entorno
+    attributes:
+      label: Entorno
+      description: Versión de la app, dispositivo y sistema operativo, o navegador.
+      placeholder: "Ej.: Mainhelm 1.2.0, Pixel 8, Android 15"
+  - type: textarea
+    id: evidencia
+    attributes:
+      label: Capturas o registros
+      description: Agrega capturas de pantalla o registros. No incluyas contraseñas, tokens ni datos de clientes.
