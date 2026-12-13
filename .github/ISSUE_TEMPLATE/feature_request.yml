@@ -1,0 +1,30 @@
+name: Proponer una mejora
+description: Sugiere una funcionalidad nueva o un cambio.
+title: "[Mejora]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: Problema
+      description: ¿Qué problema resolvería? Describe la situación actual.
+      placeholder: "Cuando hago..., tengo que..."
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Propuesta
+      description: ¿Cómo te gustaría que funcionara?
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: ¿Qué otras soluciones o soluciones temporales has probado?
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional
+      description: Capturas, ejemplos o referencias.
