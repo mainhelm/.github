@@ -1,0 +1,65 @@
+# Valida las convenciones de Mainhelm en cada pull request:
+#   - Título del PR en formato Conventional Commits (con squash merge, el título es el commit que llega a main).
+#   - Nombre de la rama con un prefijo permitido, en minúsculas y con guiones.
+#
+# Uso desde otro repositorio (fijado a un SHA completo, como exige la política de Actions):
+#
+#   on:
+#     pull_request:
+#       types: [opened, edited, synchronize, reopened]
+#   permissions: {}
+#   jobs:
+#     convenciones:
+#       uses: mainhelm/.github/.github/workflows/convenciones.yml@<SHA-completo>
+#
+# En este repositorio (.github) también se ejecuta sobre sus propios PRs.
+name: convenciones
+
+on:
+  workflow_call:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  validar:
+    name: Convenciones
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Validar título del PR y nombre de la rama
+        env:
+          TITULO: ${{ github.event.pull_request.title }}
+          RAMA: ${{ github.event.pull_request.head.ref }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ -z "${TITULO}" || -z "${RAMA}" ]]; then
+            echo "::error title=Evento no soportado::Este workflow solo funciona con eventos pull_request."
+            exit 1
+          fi
+
+          tipos='feat|fix|docs|chore|refactor|ci|test|perf|build|revert'
+          patron_titulo="^(${tipos})(\([a-z0-9/_-]+\))?!?: [^[:space:]].*$"
+          patron_revert='^Revert ".+"$'
+          patron_rama='^((feat|fix|docs|chore|refactor|ci)/[a-z0-9.-]+|dependabot/.+|revert-[0-9]+-.+)$'
+
+          errores=0
+
+          if [[ ! "${TITULO}" =~ ${patron_titulo} && ! "${TITULO}" =~ ${patron_revert} ]]; then
+            echo "::error title=Título del PR inválido::Usa el formato tipo(scope opcional): descripción. Tipos permitidos: ${tipos//|/, }."
+            errores=1
+          fi
+
+          if [[ ! "${RAMA}" =~ ${patron_rama} ]]; then
+            echo "::error title=Nombre de rama inválido::La rama debe empezar con feat/, fix/, docs/, chore/, refactor/ o ci/, en minúsculas y con guiones."
+            errores=1
+          fi
+
+          if [[ "${errores}" -ne 0 ]]; then
+            exit 1
+          fi
+
+          echo "Título del PR y nombre de la rama válidos."
