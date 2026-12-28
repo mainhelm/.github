@@ -9,6 +9,7 @@ updates:
       timezone: America/Mexico_City
     cooldown:
       default-days: 7
+    assignees: ["erickgreco"]
     commit-message:
       prefix: ci
       include: scope
